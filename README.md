@@ -7,6 +7,9 @@
 
 [![Maintenu](https://img.shields.io/badge/maintained-yes-green.svg?style=for-the-badge)](https://github.com/Xaoimoon/ha-freebox/commits/main)
 [![Activité](https://img.shields.io/github/commit-activity/y/Xaoimoon/ha-freebox?style=for-the-badge)](https://github.com/Xaoimoon/ha-freebox/commits/main)
+[![Discussions](https://img.shields.io/github/discussions/Xaoimoon/ha-freebox?style=for-the-badge&logo=github&color=7289DA)](https://github.com/Xaoimoon/ha-freebox/discussions)
+[![Issues](https://img.shields.io/github/issues/Xaoimoon/ha-freebox?style=for-the-badge&logo=github&color=E05D44)](https://github.com/Xaoimoon/ha-freebox/issues)
+[![Stars](https://img.shields.io/github/stars/Xaoimoon/ha-freebox?style=for-the-badge&logo=github&color=DFB317)](https://github.com/Xaoimoon/ha-freebox/stargazers)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xaoimoon)
 
 Intégration Home Assistant (non officielle) pour les Freebox. Elle dialogue en local avec la box, par l'API de Freebox OS, et affiche dans Home Assistant l'état de la connexion et de la fibre, le trafic, le contrôle parental, les appareils connectés et l'état de la box. C'est une alternative à l'intégration officielle `freebox`, plus fidèle aux Freebox récentes comme la Freebox Ultra.
