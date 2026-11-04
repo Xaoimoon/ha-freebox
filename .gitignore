@@ -11,3 +11,6 @@ config/
 release_notes.md
 # Jetons d'application Freebox et réponses brutes de l'API capturées en développement
 dev/
+
+# Notes techniques gardées en local
+TECHNIQUE.md

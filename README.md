@@ -135,10 +135,6 @@ The integration can run next to the official `freebox` integration, while you mo
 
 This project is not affiliated with Free or Iliad. The integration relies on the local Freebox OS API, part of which is undocumented and may change with box updates.
 
-## For developers
-
-How the API works, the development environment, the tests and the release process are described in [TECHNIQUE.md](https://github.com/Xaoimoon/ha-freebox/blob/main/TECHNIQUE.md) (in French).
-
 ## License
 
 MIT — see [LICENSE](https://github.com/Xaoimoon/ha-freebox/blob/main/LICENSE).
