@@ -124,14 +124,20 @@ def test_host_tracker():
     assert nas.unique_id == "00:00:5E:00:53:10"
     assert nas.is_connected and nas.ip_address == "192.168.1.10" and nas.icon == "mdi:nas"
     assert not phone.is_connected and phone.ip_address is None
-    assert unnamed.name == "Unknown device" and unnamed.icon == "mdi:help-network"
+    assert unnamed.hostname == "Unknown device" and unnamed.icon == "mdi:help-network"
+    # L'entité prend le nom de l'appareil qui porte sa MAC (sinon nom en double).
+    assert nas.name is None
+    assert nas.device_info["connections"] == {("mac", "00:00:5E:00:53:10")}
+    assert unnamed.device_info["name"] == "Unknown device"
 
 
 def test_router_tracker():
     router = FreeboxRouterTracker(make_coordinator(make_data()))
     assert router.unique_id == MAC
-    assert router.name == "Freebox v9 (r1)"
-    # Sinon HA ≥ 2026.9 renomme l'appareil de la box avec sa MAC.
+    # Rattaché à l'appareil de la box, dont il prend le nom.
+    assert router.name is None
+    assert router.device_info == {"identifiers": {(DOMAIN, MAC)}}
+    assert router.entity_registry_enabled_default
     assert router.hostname == "Freebox v9 (r1)"
     assert router.is_connected
     attrs = router.extra_state_attributes

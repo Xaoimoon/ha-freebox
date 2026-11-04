@@ -151,13 +151,13 @@ l'intégration montée en direct (redémarrer le conteneur après une modificati
 ```powershell
 docker run -d --name ha-freebox-dev -p 8123:8123 -e TZ=Europe/Paris `
   -v "${PWD}\config:/config" -v "${PWD}\custom_components:/config/custom_components" `
-  ghcr.io/home-assistant/home-assistant:2026.9.4
+  ghcr.io/home-assistant/home-assistant:2026.11.0
 ```
 
 Le dossier `config/` (gitignored) contient alors l'entrée de configuration et le jeton
 d'application : ne jamais le committer. Pour tester un comportement propre à une version de
-Home Assistant (par exemple le renommage des appareils par les `ScannerEntity` depuis la
-2026.9), vérifier dans ce conteneur et pas seulement avec la version installée localement.
+Home Assistant (par exemple l'appareil créé par HA pour un `ScannerEntity` sans `device_info`
+depuis la 2026.11), vérifier dans ce conteneur et pas seulement avec la version installée localement.
 
 ### Tests
 

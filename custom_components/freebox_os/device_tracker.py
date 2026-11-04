@@ -1,12 +1,14 @@
 """Suivi de présence des appareils du LAN, et de la box elle-même.
 
-Comme pour tout `ScannerEntity`, le suivi d'un appareil n'est activé par
-défaut que si Home Assistant connaît déjà un appareil avec cette MAC (la box
-elle-même, par exemple) : les ~130 hôtes du LAN arrivent désactivés.
+Comme pour tout `ScannerEntity`, le suivi d'un hôte du LAN arrive désactivé
+(~130 hôtes) ; seul celui de la box est activé par défaut.
 
-Depuis HA 2026.9, un `ScannerEntity` dont la MAC est connue (ré)enregistre
-l'appareil qui porte cette MAC sous le nom `hostname or mac_address` : sans
-`hostname`, l'appareil de la box prendrait sa MAC pour nom.
+Depuis HA 2026.11, un `ScannerEntity` doit décrire lui-même l'appareil suivi
+(`device_info` avec sa MAC en connexion), faute de quoi HA le fait à sa place
+et le signale (repli supprimé en 2027.11). Chaque traceur est donc rattaché à
+l'appareil qui porte sa MAC, et prend le nom de cet appareil (`name = None`) :
+avec un nom d'entité, l'appareil et l'entité portant le même nom, il
+apparaîtrait en double (« Freebox v9 (r1) Freebox v9 (r1) »).
 """
 
 from __future__ import annotations
@@ -16,11 +18,13 @@ from typing import Any
 
 from homeassistant.components.device_tracker import ScannerEntity
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.device_registry import CONNECTION_NETWORK_MAC, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
 from . import FreeboxConfigEntry
+from .const import DOMAIN
 from .coordinator import FreeboxDataUpdateCoordinator
 
 DEFAULT_DEVICE_NAME = "Unknown device"
@@ -76,13 +80,17 @@ class FreeboxHostTracker(CoordinatorEntity[FreeboxDataUpdateCoordinator], Scanne
     """Un appareil vu par le navigateur LAN de la box."""
 
     _attr_has_entity_name = True
+    _attr_name = None
 
     def __init__(self, coordinator: FreeboxDataUpdateCoordinator, mac: str) -> None:
         super().__init__(coordinator)
         host = coordinator.data.hosts[mac]
+        name = (host.get("primary_name") or "").strip() or DEFAULT_DEVICE_NAME
         self._attr_mac_address = mac
-        self._attr_name = (host.get("primary_name") or "").strip() or DEFAULT_DEVICE_NAME
-        self._attr_hostname = self._attr_name
+        self._attr_hostname = name
+        self._attr_device_info = DeviceInfo(
+            connections={(CONNECTION_NETWORK_MAC, mac)}, name=name
+        )
         self._attr_icon = DEVICE_ICONS.get(host.get("host_type"), "mdi:help-network")
 
     @property
@@ -119,15 +127,17 @@ class FreeboxRouterTracker(CoordinatorEntity[FreeboxDataUpdateCoordinator], Scan
     """La box elle-même, toujours présente, avec l'état de la connexion en attributs."""
 
     _attr_has_entity_name = True
+    _attr_name = None
     _attr_icon = DEVICE_ICONS["router"]
+    _attr_entity_registry_enabled_default = True
 
     def __init__(self, coordinator: FreeboxDataUpdateCoordinator) -> None:
         super().__init__(coordinator)
         system = coordinator.data.system
         self._attr_mac_address = system["mac"]
-        self._attr_name = (system.get("model_info") or {}).get("pretty_name") or "Freebox"
-        # Le même nom que l'appareil de la box (voir l'en-tête du module).
-        self._attr_hostname = self._attr_name
+        self._attr_hostname = (system.get("model_info") or {}).get("pretty_name") or "Freebox"
+        # L'appareil de la box, créé au démarrage (`router_device_info`).
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN, system["mac"])})
 
     @property
     def is_connected(self) -> bool:

@@ -59,7 +59,7 @@ Cliquer sur le bouton ci-dessus, ou :
    - **Accès au gestionnaire d'appels** : appels manqués ;
    - **Accès au contrôle parental** : profils de contrôle parental.
 
-Home Assistant Core 2026.8 ou plus récent est requis. Si l'intégration n'apparaît pas dans la recherche, consulter **Paramètres > Système > Journaux** : la cause la plus probable est une version de Home Assistant trop ancienne.
+Home Assistant Core 2026.11 ou plus récent est requis. Si l'intégration n'apparaît pas dans la recherche, consulter **Paramètres > Système > Journaux** : la cause la plus probable est une version de Home Assistant trop ancienne.
 
 ## Appareils et entités
 
@@ -88,7 +88,7 @@ L'intégration crée quatre types d'appareils :
   | **Appareils connectés** | Nombre d'appareils du profil en ligne ; la liste complète est en attribut. |
   | **Reprendre le planning** (bouton) | Annule une pause ou une autorisation manuelle. |
 
-- **Un traceur de présence par appareil du réseau local**, désactivé par défaut. Il est activé d'office seulement si Home Assistant connaît déjà un appareil avec la même adresse MAC.
+- **Un traceur de présence par appareil du réseau local**, désactivé par défaut, rattaché à l'appareil qui porte son adresse MAC et nommé comme lui. Le traceur de la Freebox elle-même est activé d'office.
 
 Les disques et les profils sont rattachés à l'appareil de la Freebox.
 
