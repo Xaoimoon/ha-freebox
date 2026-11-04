@@ -10,7 +10,8 @@
 [![Discussions](https://img.shields.io/github/discussions/Xaoimoon/ha-freebox?style=for-the-badge&logo=github&color=7289DA)](https://github.com/Xaoimoon/ha-freebox/discussions)
 [![Issues](https://img.shields.io/github/issues/Xaoimoon/ha-freebox?style=for-the-badge&logo=github&color=E05D44)](https://github.com/Xaoimoon/ha-freebox/issues)
 [![Stars](https://img.shields.io/github/stars/Xaoimoon/ha-freebox?style=for-the-badge&logo=github&color=DFB317)](https://github.com/Xaoimoon/ha-freebox/stargazers)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/xaoimoon)
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/F6Z42A2W0S)
 
 Unofficial Home Assistant integration for Freebox routers. It talks to the box locally, through the Freebox OS API, and shows in Home Assistant the state of the connection and the fiber, traffic, parental control, connected devices and the state of the box. It is an alternative to the official `freebox` integration, closer to recent Freebox models such as the Freebox Ultra.
 
